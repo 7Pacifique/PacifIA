@@ -1,0 +1,11 @@
+.env
+.venv*/
+venv/
+.vscode/
+__pycache__/
+*.pyc
+data/memory.db
+data/known_faces/*.png
+vosk-model-*/
+vosk-model-*.zip
+/test.txt

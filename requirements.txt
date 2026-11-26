@@ -1,0 +1,47 @@
+# PacifIA - dependances
+# Installer avec : pip install -r requirements.txt
+
+# IA / LLM
+groq>=0.11.0
+openai>=1.55.3
+python-dotenv>=1.0.1
+python-docx>=1.1.2
+
+# Voix
+vosk>=0.3.45
+# Kokoro 0.7.x impose numpy==1.26.4. Utiliser Python 3.12 : les versions de
+# misaki selectionnees par Kokoro declarent Python <3.13.
+kokoro>=0.7.6,<0.8
+misaki>=0.7.16,<0.8
+sounddevice>=0.4.7
+numpy==1.26.4
+
+# Interface (Windows : pywebview utilise WebView2/edgechromium, deja
+# present sur Windows 11 ; pas d'extra [gtk], specifique Linux)
+pywebview>=5.3
+
+# Taches programmees
+APScheduler>=3.10.4
+
+# Notifications (Windows : toasts natifs)
+win10toast>=0.9
+
+# Controle des fenetres (Windows : remplace wmctrl, Linux uniquement)
+pywin32>=306
+
+# Reconnaissance faciale : DESACTIVEE pour l'instant. mediapipe n'a aucun
+# wheel officiel pour Python 3.13 (ni la branche officielle, qui exige
+# numpy<2, incompatible avec les wheels numpy disponibles pour 3.13 ; ni
+# mediapipe-numpy2, le patch communautaire, qui ne va lui-meme que
+# jusqu'a Python 3.12). Login par mot de passe uniquement pour le moment
+# (voir auth/face_auth.py) ; a reconsiderer si besoin, par exemple avec
+# un venv Python 3.12 dedie, ou une bibliotheque de detection faciale
+# differente compatible 3.13.
+# opencv-python>=4.10.0.84
+# mediapipe-numpy2>=0.10.14
+
+# Musique (controle VLC via socket Remote Control, module socket natif
+# Python : aucune dependance supplementaire necessaire)
+
+# Utilitaires systeme
+psutil>=6.0.0

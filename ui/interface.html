@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PacifIA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ecran de connexion -->
+  <div id="screen-login" class="screen">
+    <div class="login-card">
+      <div class="halo assistant-orb" aria-hidden="true">
+        <span class="orb-eye orb-eye-left"></span>
+        <span class="orb-eye orb-eye-right"></span>
+      </div>
+      <div class="wordmark">PacifIA</div>
+      <p class="tagline">Assistant de bureau</p>
+
+      <div id="login-status" class="login-status"></div>
+
+      <button id="btn-face-login" class="btn btn-primary">
+        Se connecter par reconnaissance faciale
+      </button>
+
+      <div class="divider">ou</div>
+
+      <input id="input-password" type="password" placeholder="Mot de passe administrateur" class="input-field">
+      <button id="btn-password-login" class="btn btn-secondary">
+        Se connecter par mot de passe
+      </button>
+
+      <div id="register-section" class="register-panel hidden">
+        <p class="register-hint">Aucun utilisateur enregistre pour l'instant.</p>
+        <input id="input-register-name" type="text" placeholder="Votre nom" class="input-field">
+        <button id="btn-register-face" class="btn btn-secondary">
+          Enregistrer mon visage
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ecran d'accueil : vue par defaut, pas d'historique visible -->
+  <div id="screen-home" class="screen hidden">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <span class="brand-name">PacifIA</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-show-history" class="btn-icon history-button" type="button" title="Historique" aria-label="Afficher l'historique">Historique</button>
+      </div>
+    </header>
+
+    <main class="home-center">
+      <div class="orb-stage orb-stage-large">
+        <div id="halo-home" class="halo assistant-orb" aria-hidden="true">
+          <span class="orb-eye orb-eye-left"></span>
+          <span class="orb-eye orb-eye-right"></span>
+        </div>
+        <span class="orb-smoke" aria-hidden="true"></span>
+      </div>
+      <div id="waveform" class="waveform" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <span id="status-label" class="status-label standby" aria-live="polite">En veille</span>
+      <span id="status-sublabel" class="status-sublabel">Micro en veille · dites « Fia »</span>
+    </main>
+
+    <footer class="input-bar">
+      <div class="composer">
+        <label class="sr-only" for="input-command">Écrire à Fia</label>
+        <input id="input-command" type="text" placeholder="Écris à Fia…" class="input-field input-command" autocomplete="off">
+        <button id="btn-send" class="btn btn-primary btn-send" type="button" aria-label="Envoyer la commande" title="Envoyer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="composer-hint">Entrée pour envoyer</p>
+    </footer>
+  </div>
+
+  <!-- Ecran d'historique des echanges -->
+  <div id="screen-history" class="screen hidden">
+    <header class="topbar">
+      <button id="btn-back-home" class="btn-icon" title="Retour">←</button>
+      <span class="status-label history-title">Historique</span>
+      <span class="topbar-spacer"></span>
+    </header>
+
+    <main id="log-container" class="log-container"></main>
+  </div>
+
+  <!-- Mode widget reduit -->
+  <div id="screen-widget" class="screen hidden widget-mode">
+    <div class="orb-stage">
+      <div id="halo-widget" class="halo assistant-orb" role="img" aria-label="Fia au repos">
+        <span class="orb-eye orb-eye-left"></span>
+        <span class="orb-eye orb-eye-right"></span>
+      </div>
+      <span class="orb-smoke" aria-hidden="true"></span>
+    </div>
+    <button id="btn-expand" class="btn-icon widget-expand" type="button" title="Agrandir" aria-label="Agrandir PacifIA">⤢</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
